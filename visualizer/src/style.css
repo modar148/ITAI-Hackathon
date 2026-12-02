@@ -1150,3 +1150,168 @@ form footer {
     height: clamp(405px, 51vh, 570px);
   }
 }
+
+/* Shared typography and navigation for the dashboard and guide pages. */
+:root {
+  font-size: 16px;
+}
+body {
+  line-height: 1.5;
+}
+.top-inner {
+  min-height: 64px;
+  height: auto;
+}
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: clamp(10px, 3vw, 42px);
+}
+.primary-nav button {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #cbd6cf;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.primary-nav button:hover,
+.primary-nav button.active {
+  background: #33443e;
+  color: #f8fff8;
+}
+.primary-nav button.active {
+  box-shadow: inset 0 -2px var(--lime);
+}
+.workflow-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 19px;
+  margin: -4px 0 18px;
+  background: #eaf3e4;
+  border: 1px solid #d1e4c4;
+  border-radius: 10px;
+}
+.workflow-hint strong { font-size: 16px; }
+.workflow-hint p { color: #48604a; margin-top: 2px; }
+.workflow-hint .button { flex-shrink: 0; }
+.event-row p {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.metric > div,
+.metric small,
+.map-meta,
+.detail-top button,
+.downloads button,
+th,
+.event-row small,
+.muted,
+.empty-row,
+.route-select span {
+  font-size: 14px;
+}
+.timecode,
+.capacity span,
+.event-heading time,
+.speed,
+.mode,
+.count,
+.replay-label,
+.period { font-size: 13px; }
+.map-hud,
+.map-key { font-size: 13px; }
+.stock-label { font-size: 12px; }
+dialog { overflow-y: auto; overscroll-behavior: contain; }
+
+/* Explanatory pages use the same surfaces and color system as the replay. */
+.guide-page { display: grid; gap: 22px; }
+.guide-hero {
+  padding: clamp(26px, 5vw, 56px);
+  border-radius: 18px;
+  color: #f5fbf4;
+  background: radial-gradient(circle at 85% 20%, #41674d 0, transparent 34%), #1c302c;
+}
+.guide-hero.compact { padding-block: clamp(26px, 4vw, 42px); }
+.eyebrow,
+.step-label {
+  color: #57754d;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.guide-hero .eyebrow { color: var(--lime); }
+.guide-hero h1 {
+  max-width: 850px;
+  margin: 14px 0;
+  font-size: clamp(34px, 5vw, 60px);
+  letter-spacing: -.055em;
+}
+.guide-hero p {
+  max-width: 780px;
+  color: #d7e5d8;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.6;
+}
+.guide-hero .button { margin-top: 26px; }
+.guide-steps,
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.guide-card,
+.guide-section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.guide-card { padding: clamp(20px, 2.4vw, 30px); }
+.guide-card h2,
+.guide-card h3 { margin: 8px 0 8px; font-size: 20px; letter-spacing: -.03em; }
+.guide-card p,
+.guide-section p,
+.guide-note { color: var(--sub); line-height: 1.65; }
+.guide-icon { color: #4a7952; }
+.guide-section {
+  padding: clamp(22px, 3vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(210px, .75fr) minmax(0, 1.5fr);
+  gap: 22px;
+  align-items: start;
+}
+.guide-section h2 { margin-top: 6px; font-size: clamp(23px, 2.4vw, 32px); letter-spacing: -.04em; }
+.guide-section.stacked { display: block; }
+.guide-section.stacked .guide-grid { margin-top: 20px; }
+.guide-note { padding: 0 2px 20px; font-size: 14px; }
+
+@media (max-width: 1040px) {
+  .top-inner { flex-wrap: wrap; padding-block: 9px; gap: 8px 14px; }
+  .primary-nav { order: 3; margin-left: 0; width: 100%; overflow-x: auto; }
+  .primary-nav button { flex-shrink: 0; }
+}
+@media (max-width: 760px) {
+  .guide-steps { grid-template-columns: 1fr; }
+  .guide-section { grid-template-columns: 1fr; }
+  .workflow-hint { align-items: flex-start; flex-direction: column; }
+  .actions { flex-wrap: wrap; }
+}
+@media (max-width: 500px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .metric:last-child { grid-column: auto; }
+  .metric > div { font-size: 14px; }
+  .metric small { font-size: 13px; }
+  .guide-grid { grid-template-columns: 1fr; }
+  .guide-hero { padding: 28px 22px; }
+  .actions .button { min-width: 100%; }
+  .summary-title { gap: 8px; }
+  .dialog-content { padding: 18px; }
+}

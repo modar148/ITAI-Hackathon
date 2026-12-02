@@ -14,7 +14,9 @@ python -m visualizer.app
 
 Open [the local dashboard](http://127.0.0.1:8515). Use `--port` to choose another port. The production build includes React, Plotly and the font. Playback needs no internet connection. Rebuild after changing frontend files.
 
-**Run settings** selects a case, difficulty and method. Optimized runs expose the seed, iteration limit and time budget. **Run simulation** calls `main.solve_case`. Fixture mode defaults off. **Run detour fixture** uses the hand-written control plan and the shared test simulator. An unavailable solver produces a visible error.
+The top navigation has **Dashboard**, **Simulation guide**, and **Methods & metrics** pages. The guide explains the detour, closure replay, algorithm stages, and result fields. Page links use URL hashes, so browser back and forward work without restarting a run.
+
+**Run settings** selects a case, difficulty and method. Optimized runs expose the seed, iteration limit and time budget. **Run simulation** calls `main.solve_case`. Fixture mode defaults off. **Run detour fixture** uses the hand-written control plan and the shared test simulator. An unavailable solver produces a visible error. After an injected closure, **Restore baseline** reruns the original method selected by the user; the replay itself uses greedy dispatch.
 
 ![Two vans at minute 2 of the detour fixture, with the X–D road closed.](demo/detour.png)
 

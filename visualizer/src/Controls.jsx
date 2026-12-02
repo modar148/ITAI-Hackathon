@@ -91,7 +91,8 @@ export function RunSettings({
             type="checkbox"
             checked={values.fixture}
             onChange={(e) => {
-              change("fixture", e.target.checked);
+              set((prev) => ({ ...prev, fixture: e.target.checked,
+                case_id: e.target.checked ? DETOUR : prev.case_id }));
               setGroup("all");
               search("");
             }}
@@ -138,9 +139,10 @@ export function RunSettings({
           >
             {!matches.length && <option value="">No matching cases</option>}
             {matches.map((c) => (
-              <option key={c.id}>{c.id}</option>
+              <option key={c.id} value={c.id}>{c.id}</option>
             ))}
           </select>
+          <small>{matches.length} matching cases. Preview without running the solver.</small>
         </label>
         {!values.fixture && (
           <label className="field">

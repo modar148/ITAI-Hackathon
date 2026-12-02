@@ -67,7 +67,12 @@ def test_wiring_does_not_call_optimizer_in_greedy_mode():
     assert result.metrics["complete"]
 
 
-def test_real_modules_are_explicit_stubs():
+@pytest.mark.parametrize("method", ["greedy", "optimized"])
+def test_real_modules_solve_detour_with_verified_explicit_paths(method):
     case = detour_case()
-    with pytest.raises(NotImplementedError):
-        solve_case(case, method="greedy")
+    result = solve_case(case, method=method)
+    assert result.solution is not None
+    assert result.metrics["complete"] is True
+    assert result.metrics["distance_km"] == pytest.approx(4.9)
+    assert result.metrics["makespan_minutes"] == 8
+    assert _verify(case, result)

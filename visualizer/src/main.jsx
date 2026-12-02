@@ -26,6 +26,7 @@ import "@fontsource-variable/dm-sans";
 import CityMap from "./Map";
 import { ClosureForm, defaults, RunSettings } from "./Controls";
 import Details from "./Details";
+import Guide from "./Guide";
 import {
   COLORS,
   DETOUR,
@@ -65,6 +66,17 @@ function Brand() {
       <span>Relay</span>
     </div>
   );
+}
+
+const pages = [
+  ["dashboard", "Dashboard"],
+  ["guide", "Simulation guide"],
+  ["methods", "Methods & metrics"],
+];
+
+function pageFromHash() {
+  const requested = window.location.hash.slice(1);
+  return pages.some(([id]) => id === requested) ? requested : "dashboard";
 }
 
 function Metrics({ data, run }) {
@@ -289,6 +301,7 @@ function Transport({
 }
 
 function App() {
+  const [page, setPage] = useState(pageFromHash);
   const [catalog, setCatalog] = useState(null),
     [data, setData] = useState(null),
     [run, setRun] = useState(null);
@@ -301,6 +314,17 @@ function App() {
     [speed, setSpeed] = useState(1);
   const position = useRef(0),
     inFlight = useRef(false);
+  useEffect(() => {
+    const updatePage = () => setPage(pageFromHash());
+    window.addEventListener("hashchange", updatePage);
+    return () => window.removeEventListener("hashchange", updatePage);
+  }, []);
+  function navigate(next) {
+    window.location.hash = next;
+    setPage(next);
+    setPlaying(false);
+    setModal(null);
+  }
   useEffect(() => {
     let active = true;
     Promise.all([api("/api/catalog"), api("/api/cases/" + DETOUR)])
@@ -383,7 +407,8 @@ function App() {
         setRun(res);
         seek(closures.at(-1)?.minute ?? 0);
       }
-      setSettings(values);
+      // Replays force greedy; restoring the baseline keeps the user's method.
+      if (!closures.length) setSettings(values);
     } catch (e) {
       setError(e);
     } finally {
@@ -399,6 +424,13 @@ function App() {
           <Brand />
           <i className="brand-divider" />
           <span className="workspace">Fleet operations</span>
+          <nav className="primary-nav" aria-label="Main navigation">
+            {pages.map(([id, label]) => (
+              <button key={id} type="button" className={page === id ? "active" : ""}
+                aria-current={page === id ? "page" : undefined}
+                onClick={() => navigate(id)}>{label}</button>
+            ))}
+          </nav>
           <span className="connection">
             <i className={catalog ? "online" : ""} />
             {catalog ? "Local workspace" : "Connecting"}
@@ -406,6 +438,7 @@ function App() {
         </div>
       </header>
       <main>
+        {page === "dashboard" ? <>
         <section className="heading">
           <div>
             <h1>Fleet replay</h1>
@@ -486,6 +519,12 @@ function App() {
               )}
             </div>
             <Metrics data={data} run={run} />
+            {!run && <div className="workflow-hint">
+              <div><strong>Ready to explore this case</strong><p>Preview the network, then run a dispatch to unlock timeline playback, route sheets, and closure replay.</p></div>
+              <button className="button primary" type="button" disabled={busy} onClick={() => load(settings)}>
+                <Play size={15} /> Run simulation
+              </button>
+            </div>}
             {trace?.failure_reason && (
               <p className="inline-warning" role="status">
                 {trace.failure_reason}
@@ -556,6 +595,7 @@ function App() {
             />
           </>
         )}
+        </> : <Guide page={page} busy={busy} onTry={() => { navigate("dashboard"); load({ ...defaults }); }} />}
       </main>
       {modal === "settings" && (
         <RunSettings

@@ -107,7 +107,7 @@ const StaticRoads = memo(function StaticRoads({
           plot_bgcolor: "rgba(0,0,0,0)",
           xaxis: { range: [0, width], visible: false, fixedrange: true },
           yaxis: { range: [height, 0], visible: false, fixedrange: true },
-          hoverlabel: { bgcolor: "#f5f7ef", font: { color: "#172122" } },
+          hoverlabel: { bgcolor: "#f5f7ef", font: { color: "#172122", family: "DM Sans Variable, DM Sans, Arial, sans-serif", size: 14 } },
           hoverdistance: 14,
           showlegend: false,
           dragmode: false,
