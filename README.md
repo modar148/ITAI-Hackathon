@@ -19,10 +19,22 @@ python main.py --case benchmarks_v2/cases/edge_closure_detour.json --method gree
 python main.py --case benchmarks_v2/cases/edge_closure_detour.json --method optimized --output outputs/demo
 python run_benchmarks.py --limit-per-group 3 --seed 42 --output outputs/benchmarks.csv
 python run_benchmarks.py --all --seed 42 --iterations 500 --time-budget-s 2 --output outputs/full.csv
-python -m streamlit run visualizer/app.py
 ```
 
-`main.py` writes `solution.json` only for fully served explicit plans, plus `trace.json` and `summary.json`. The benchmark runner records failures in CSV and writes group summaries beside it. Outputs are ignored by Git. For reproducible optimization comparisons, use `--time-budget-s 0` with fixed iterations and seed.
+`main.py` writes `solution.json` for fully served explicit plans, plus `trace.json` and `summary.json`. The benchmark runner records failures in CSV and writes group summaries beside it. Extract `benchmarks_v2/results/baseline.csv` from the supplied archive before running it. For reproducible optimization comparisons, use `--time-budget-s 0` with fixed iterations and seed.
+
+## Replay a simulation
+
+The shared hackathon visualizer in [visualizer/vizualizator.html](visualizer/vizualizator.html) loads a benchmark case and the matching `trace.json`. It shows actual traversals, visits, loads and reroutes, including runs with unserved stops. Load the case first. The timeline lets you jump to the closure at minute 1 and the reroute at minute 2 in `edge_closure_detour`.
+
+To open a self-contained replay, generate `outputs/replay.html` and open it in your browser.
+
+```bash
+python -m visualizer.replay --demo
+python -m visualizer.replay --case benchmarks_v2/cases/edge_closure_detour.json --trace outputs/demo/trace.json
+```
+
+The demo runs `simulation.engine.simulate` with a fixed control plan and the test pathfinder. The official evaluator checks the resulting explicit route. For a different closure, simulate the updated case and reopen its replay.
 
 ## Ownership and integration
 
