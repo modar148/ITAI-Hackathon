@@ -1,0 +1,11 @@
+{
+  "case_file": "benchmarks_v2/cases/edge_closure_detour.json",
+  "plan": {
+    "routes": [
+      {"truck_id": "v0", "stops": [{"station_id": "a", "pickup": 6}, {"station_id": "d", "drop": 6}]},
+      {"truck_id": "v1", "stops": [{"station_id": "b", "pickup": 6}, {"station_id": "d", "drop": 6}]}
+    ]
+  },
+  "expected": {"distance_km": 4.9, "makespan_minutes": 8, "unmet_target": 0,
+               "v0_delivery_edge_ids": ["A_X", "X_C", "C_D"]}
+}
